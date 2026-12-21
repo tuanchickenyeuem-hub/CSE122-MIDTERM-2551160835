@@ -8,25 +8,198 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header id="home">
-        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+    <header class="site-header" id="home">
+        <div class="container header-content">
+            <a class="brand" href="#home">
+                <img src="assets/images/logo.png" alt="TechStore">
+            </a>
+            <nav class="main-nav">
+                <a class="active" href="#home">Trang chủ</a>
+                <a href="#catalog">Sản phẩm</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+            <a class="cart-shortcut" href="#cart">
+                Giỏ hàng
+                <span id="cart-count" class="cart-count">0</span>
+            </a>
+        </div>
     </header>
     <main>
-        <section id="hero">
-            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+        <section class="hero" id="hero">
+            <div class="container hero-content">
+                <h1>Công nghệ trong tầm tay</h1>
+                <p>
+                    Thiết bị hiện đại cho học tập, công việc và giải trí.
+                </p>
+                <a class="primary-button hero-button" href="#catalog">
+                    Khám phá sản phẩm →
+                </a>
+            </div>
         </section>
-        <section id="catalog">
-            <!-- TODO: 3 cards theo mockup.png -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <h2 class="section-title">Sản phẩm nổi bật</h2>
+                <div class="product-grid">
+                    <article class="product-card">
+                        <img class="product-image"
+                            src="assets/images/item-01.jpg"
+                            alt="Laptop Pro 14">
+                        <div class="product-info">
+                            <h3>Laptop Pro 14</h3>
+                            <p>
+                                Hiệu năng mạnh mẽ, thiết kế mỏng nhẹ.
+                            </p>
+                            <strong class="product-price">
+                                16.990.000 đ
+                            </strong>
+                            <button class="primary-button add-to-cart"
+                                type="button" data-id="1">
+                                + Thêm vào giỏ
+                            </button>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <img class="product-image"
+                            src="assets/images/item-02.jpg"
+                            alt="Smartphone Pro">
+                        <div class="product-info">
+                            <h3>Smartphone Pro</h3>
+                            <p>
+                                Camera 48 MP, màn hình sắc nét.
+                            </p>
+                            <strong class="product-price">
+                                21.990.000 đ
+                            </strong>
+                            <button class="primary-button add-to-cart"
+                                type="button" data-id="2">
+                                + Thêm vào giỏ
+                            </button>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <img class="product-image"
+                            src="assets/images/item-03.jpg"
+                            alt="Tai nghe Wireless">
+                        <div class="product-info">
+                            <h3>Tai nghe Wireless</h3>
+                            <p>
+                                Âm thanh chất lượng, chống ồn tốt.
+                            </p>
+                            <strong class="product-price">
+                                2.990.000 đ
+                            </strong>
+                            <button class="primary-button add-to-cart"
+                                type="button" data-id="3">
+                                + Thêm vào giỏ
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
+        <section class="order-section">
+            <div class="container order-layout">
+                <section class="panel cart-panel" id="cart">
+                    <h2>Giỏ hàng của bạn</h2>
+                    <div class="table-wrap">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Đơn giá</th>
+                                    <th>Số lượng</th>
+                                    <th>Thành tiền</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items">
+                                <tr class="empty-cart">
+                                    <td colspan="5">
+                                        Giỏ hàng đang trống.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cart-bottom">
+                        <button class="clear-button"
+                            id="clear-cart" type="button">
+                            Xóa giỏ hàng
+                        </button>
+                        <p class="total-price">
+                            Tổng tiền:
+                            <strong id="cart-total">0 đ</strong>
+                        </p>
+                    </div>
+                </section>
+                <section class="panel checkout-panel" id="checkout">
+                    <h2>Thông tin đặt hàng</h2>
+                    <form id="checkout-form" novalidate>
+                        <div class="form-group">
+                            <label for="customer-name">
+                                Họ và tên *
+                            </label>
+                            <input type="text"
+                                id="customer-name"
+                                name="name"
+                                placeholder="Nhập họ và tên">
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-email">
+                                Email *
+                            </label>
+                            <input type="email"
+                                id="customer-email"
+                                name="email"
+                                placeholder="name@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-phone">
+                                Số điện thoại *
+                            </label>
+                            <input type="tel"
+                                id="customer-phone"
+                                name="phone"
+                                placeholder="Nhập 10 chữ số"
+                                maxlength="10">
+                        </div>
+                        <button class="primary-button order-button"
+                            type="submit">
+                            Đặt hàng
+                        </button>
+                        <p id="form-message" class="form-message"></p>
+                    </form>
+                </section>
+            </div>
         </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+
     </main>
-    <footer id="contact">
-        <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>TechStore</h3>
+                    <p>
+                        Thiết bị hiện đại cho học tập, công việc và giải trí.
+                    </p>
+                </div>
+                <div>
+                    <h3>Liên kết nhanh</h3>
+                    <p>
+                        <a href="#home">Trang chủ</a> ·
+                        <a href="#catalog">Sản phẩm</a> ·
+                        <a href="#contact">Liên hệ</a>
+                    </p>
+                </div>
+                <div>
+                    <h3>Thông tin liên hệ</h3>
+                    <p>Hà Nội, Việt Nam</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 TechStore · CSE122 – Đại học Thủy Lợi
+            </div>
+        </div>
     </footer>
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
